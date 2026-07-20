@@ -5,8 +5,15 @@ processing with Spark Structured Streaming (windowed aggregations),
 and serving results through PostgreSQL + Redis caching layer.
 
 ## Architecture
-[đưa sơ đồ kiến trúc vào đây — có thể chụp ảnh diagram]
-
+````mermaid
+flowchart TD
+    A[Faker producer] --> B[Kafka topic: transactions]
+    B --> C[Spark Structured Streaming<br/>windowed aggregation + checkpoint]
+    C --> D[(PostgreSQL<br/>revenue_by_window)]
+    C --> E[(Redis<br/>cache layer)]
+    D --> F[Dashboard / API]
+    E --> F
+````
 ## Tech stack
 - Apache Kafka — message broker
 - Apache Spark Structured Streaming — stream processing
