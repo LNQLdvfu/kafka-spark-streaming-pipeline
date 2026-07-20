@@ -1,0 +1,29 @@
+cd project_kafka_spark_streaming
+cat > .gitignore << 'EOF'
+# Spark
+checkpoints/
+*.crc
+_SUCCESS
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.ipynb_checkpoints/
+*.egg-info/
+
+# Env / secrets
+.env
+*.env
+
+# Conda
+.conda/
+
+# Mac
+.DS_Store
+
+# Docker volumes (nếu lỡ tạo local)
+pg_data/
+kafka_data/
+redis_data/
+EOF

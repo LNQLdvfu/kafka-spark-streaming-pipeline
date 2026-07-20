@@ -1,0 +1,12 @@
+name: streaming_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - pyspark==3.5.0
+      - kafka-python
+      - faker
+      - psycopg2-binary
+      - redis
